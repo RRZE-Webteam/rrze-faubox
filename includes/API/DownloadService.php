@@ -75,7 +75,8 @@ class DownloadService
         header('Content-Type: ' . $contentType);
         $fileNameAscii = preg_replace('/[^\x20-\x7E]/', '_', $fileName);
         $fileNameEncoded = rawurlencode($fileName);
-        header("Content-Disposition: attachment; filename=\"{$fileNameAscii}\"; filename*=UTF-8''{$fileNameEncoded}");
+        $disposition = $contentType === 'application/pdf' ? 'inline' : 'attachment';
+        header("Content-Disposition: {$disposition}; filename=\"{$fileNameAscii}\"; filename*=UTF-8''{$fileNameEncoded}");
         header('Content-Length: ' . filesize($result['tmpfile']));
         header('X-Content-Type-Options: nosniff');
 
