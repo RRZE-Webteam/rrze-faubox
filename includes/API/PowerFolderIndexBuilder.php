@@ -142,7 +142,6 @@ final class PowerFolderIndexBuilder
     private function buildIndexFromFolderPaths(array $folderPaths): array
     {
         $folderPaths = array_values(array_unique($folderPaths));
-        sort($folderPaths, SORT_NATURAL | SORT_FLAG_CASE);
 
         $parentPaths = [];
         foreach ($folderPaths as $path) {
@@ -156,6 +155,17 @@ final class PowerFolderIndexBuilder
                 $parent = $next;
             }
         }
+
+        // Add missing intermediate folders: if a folder has children
+        // but was not returned as its own entry by the API, insert it.
+        foreach (array_keys($parentPaths) as $parent) {
+            if (!in_array($parent, $folderPaths, true)) {
+                $folderPaths[] = $parent;
+            }
+        }
+
+        $folderPaths = array_values(array_unique($folderPaths));
+        sort($folderPaths, SORT_NATURAL | SORT_FLAG_CASE);
 
         return array_map(static fn(string $path): array => [
             'name' => basename($path),
