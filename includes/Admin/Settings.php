@@ -94,9 +94,20 @@ class Settings
             return get_option('rrze_faubox_token', '');
         }
 
-        if ($clean === '') return '';
+        if ($clean === '')
+            return '';
 
-        return (new Encryption())->encrypt($clean);
+        // Guard against double encryption.
+        // WordPress may call the sanitize callback more than once
+        // (e.g. options.php + update_option, or update_option + add_option).
+        $encryption = new Encryption();
+        if (base64_decode($clean, true) !== false
+                && $encryption->decrypt($clean) !== false
+        ) {
+            return $clean;
+        }
+
+        return $encryption->encrypt($clean);
     }
 
     /**

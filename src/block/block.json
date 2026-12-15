@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "rrze/faubox",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "title": "FAUbox",
   "category": "rrze",
   "icon": "cloud",
